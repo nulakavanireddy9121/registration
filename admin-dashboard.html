@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Campus Portal</title>
+  <meta name="description" content="Campus Portal admin dashboard for registered students." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="admin-dashboard">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container admin-banner">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a><span aria-hidden="true">/</span>Admin Dashboard
+          </nav>
+          <h1>Admin Dashboard</h1>
+          <p>Signed in as <strong id="admin-name">Admin</strong> (<span id="admin-email">—</span>)</p>
+        </div>
+        <button class="btn btn-light" type="button" id="admin-logout-button">Logout</button>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="stat-grid admin-stats">
+          <div class="stat-card">
+            <span class="stat-value" id="total-students">0</span>
+            <span class="stat-label">Total Registered Students</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="filtered-students">0</span>
+            <span class="stat-label">Students Shown</span>
+          </div>
+        </div>
+
+        <div class="card admin-card">
+          <div class="admin-toolbar">
+            <h2>Registered Students</h2>
+            <form class="filter-form" id="filter-form" novalidate>
+              <div class="filter-field filter-search">
+                <label for="student-search">Search by name or roll number</label>
+                <input id="student-search" name="search" type="search" placeholder="e.g. Riya or CS2026-101" autocomplete="off" />
+              </div>
+              <div class="filter-field">
+                <label for="filter-branch">Branch</label>
+                <select id="filter-branch" name="branch">
+                  <option value="">All branches</option>
+                </select>
+              </div>
+              <div class="filter-field">
+                <label for="filter-course">Course</label>
+                <select id="filter-course" name="course">
+                  <option value="">All courses</option>
+                </select>
+              </div>
+              <div class="filter-actions">
+                <button class="btn btn-primary" type="submit">Search</button>
+                <button class="btn btn-outline" type="button" id="clear-filters-button">Clear</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="alert" id="admin-alert" role="alert" aria-live="polite"></div>
+
+          <div class="table-wrap">
+            <table class="student-table" id="student-table">
+              <thead>
+                <tr>
+                  <th scope="col">Student Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Roll Number</th>
+                  <th scope="col">Branch</th>
+                  <th scope="col">Year</th>
+                  <th scope="col">Courses Selected</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="student-table-body">
+                <tr>
+                  <td colspan="7" class="table-empty">Loading students...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student detail dialog -->
+  <div class="modal" id="student-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title">Student Details</h2>
+        <button class="modal-close" type="button" aria-label="Close details" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <dl class="detail-list">
+          <div class="detail-row"><dt>Full Name</dt><dd id="modal-name">—</dd></div>
+          <div class="detail-row"><dt>Roll Number</dt><dd id="modal-roll">—</dd></div>
+          <div class="detail-row"><dt>Email Address</dt><dd id="modal-email">—</dd></div>
+          <div class="detail-row"><dt>Branch</dt><dd id="modal-branch">—</dd></div>
+          <div class="detail-row"><dt>Year of Study</dt><dd id="modal-year">—</dd></div>
+          <div class="detail-row"><dt>Registered On</dt><dd id="modal-registered">—</dd></div>
+          <div class="detail-row">
+            <dt>Courses Selected</dt>
+            <dd><div class="course-chips" id="modal-courses"></div></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/components.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

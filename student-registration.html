@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration | Campus Portal</title>
+  <meta name="description" content="Create your student account on the Campus Portal." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="student-registration">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span>Student Registration
+        </nav>
+        <h1>Student Registration</h1>
+        <p>Create your student account. Fill in the form below with your correct details.</p>
+      </div>
+    </section>
+
+    <section class="auth-section">
+      <div class="container auth-layout auth-layout-wide">
+        <aside class="auth-aside">
+          <h2>New student?</h2>
+          <p>Complete the form to create your student account. All fields are required.</p>
+          <ul class="aside-list">
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Use your college email address.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Enter your roll number exactly as given by the college.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Choose a password with at least 8 characters.</span></li>
+            <li><span class="tick" aria-hidden="true">&#10003;</span><span>Your password is stored as a secure hash, never as plain text.</span></li>
+          </ul>
+          <p style="margin-top: 22px; margin-bottom: 0;">
+            Already registered? <a href="student-login.html" style="color: #ffffff; text-decoration: underline;">Go to Student Login</a>
+          </p>
+        </aside>
+
+        <div class="auth-card">
+          <h2>Create Student Account</h2>
+          <p class="form-note">Fields marked with <span style="color: var(--error);">*</span> are required.</p>
+
+          <div class="alert" id="registration-alert" role="alert" aria-live="polite"></div>
+
+          <!-- Success panel -->
+          <div class="success-panel" id="registration-success" tabindex="-1" hidden>
+            <div class="success-icon" aria-hidden="true">&#10003;</div>
+            <h3>Registration Successful!</h3>
+            <p>
+              Your student account is ready.<br />
+              <strong>Name:</strong> <span id="success-name"></span><br />
+              <strong>Roll Number:</strong> <span id="success-roll"></span><br />
+              You can now sign in with your college email and password.
+            </p>
+            <div class="success-actions">
+              <a class="btn btn-primary" href="student-login.html">Go to Student Login</a>
+              <button class="btn btn-outline" type="button" id="register-another">Register Another Student</button>
+            </div>
+          </div>
+
+          <form id="registration-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field full">
+                <label for="full-name">Student Full Name <span class="req">*</span></label>
+                <input id="full-name" name="fullName" type="text" placeholder="e.g. Alex Morgan" required autocomplete="name" />
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="email">College Email Address <span class="req">*</span></label>
+                <input id="email" name="email" type="email" placeholder="you@college.edu" required autocomplete="email" />
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="roll-number">Roll Number <span class="req">*</span></label>
+                <input id="roll-number" name="rollNumber" type="text" placeholder="e.g. CS2026-001" required autocapitalize="characters" />
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="branch">Branch <span class="req">*</span></label>
+                <select id="branch" name="branch" required>
+                  <option value="">Select branch</option>
+                  <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+                  <option value="Information Technology">Information Technology</option>
+                  <option value="Electronics and Communication Engineering">Electronics and Communication Engineering</option>
+                  <option value="Electrical and Electronics Engineering">Electrical and Electronics Engineering</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                  <option value="Civil Engineering">Civil Engineering</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="year">Year of Study <span class="req">*</span></label>
+                <select id="year" name="year" required>
+                  <option value="">Select year</option>
+                  <option value="1">First Year</option>
+                  <option value="2">Second Year</option>
+                  <option value="3">Third Year</option>
+                  <option value="4">Fourth Year</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="password">Password <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <input id="password" name="password" type="password" placeholder="At least 8 characters" required autocomplete="new-password" />
+                  <button class="toggle-password" type="button" data-target="password" aria-label="Show password">Show</button>
+                </div>
+                <span class="field-error"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="confirm-password">Confirm Password <span class="req">*</span></label>
+                <div class="input-wrap">
+                  <input id="confirm-password" name="confirmPassword" type="password" placeholder="Re-enter password" required autocomplete="new-password" />
+                  <button class="toggle-password" type="button" data-target="confirm-password" aria-label="Show password">Show</button>
+                </div>
+                <span class="field-error"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <span style="color: var(--grey-500); font-size: 0.85rem;">Your details are stored securely and used for college records only.</span>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+          </form>
+
+          <p class="form-footer" id="login-link">
+            Already have an account? <a href="student-login.html">Student Login</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/components.js"></script>
+  <script src="js/register.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>

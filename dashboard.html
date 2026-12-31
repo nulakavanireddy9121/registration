@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | Campus Portal</title>
+  <meta name="description" content="Your Campus Portal student dashboard." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span>Student Dashboard
+        </nav>
+        <h1>Welcome, <span id="welcome-name">Student</span></h1>
+        <p>This is your student dashboard. Check your profile and choose the courses you want to learn.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="dash-layout">
+          <aside class="profile-card">
+            <div class="profile-avatar" id="profile-avatar" aria-hidden="true">S</div>
+            <h2 id="profile-name">Student</h2>
+            <p class="profile-email" id="profile-email">—</p>
+            <span class="profile-badge">Registered Student</span>
+            <button class="btn btn-outline btn-block" type="button" id="logout-button" style="margin-top: 22px;">Logout</button>
+          </aside>
+
+          <div class="dash-main">
+            <div class="card">
+              <h3>My Profile</h3>
+              <p style="margin-bottom: 18px;">These details come from your registration record.</p>
+              <dl class="detail-list">
+                <div class="detail-row">
+                  <dt>Full Name</dt>
+                  <dd id="profile-name-detail">—</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Roll Number</dt>
+                  <dd id="profile-roll">—</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Email Address</dt>
+                  <dd id="profile-email-detail">—</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Branch</dt>
+                  <dd id="profile-branch">—</dd>
+                </div>
+                <div class="detail-row">
+                  <dt>Year of Study</dt>
+                  <dd id="profile-year">—</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="card" id="course-section">
+              <h3>Available Courses</h3>
+              <p style="margin-bottom: 6px;">Select the courses you are interested in learning. You can change your choices at any time.</p>
+
+              <div class="alert" id="course-alert" role="alert" aria-live="polite"></div>
+
+              <form id="course-form" novalidate>
+                <fieldset class="course-fieldset">
+                  <legend class="sr-only">Available courses</legend>
+                  <div class="course-list" id="course-list">
+                    <p class="course-loading">Loading courses...</p>
+                  </div>
+                </fieldset>
+
+                <div class="course-actions">
+                  <button class="btn btn-primary" type="submit" id="save-courses-button">Save Courses</button>
+                  <span class="course-count" id="course-count">No course selected</span>
+                </div>
+              </form>
+
+              <div class="selected-courses">
+                <h4>My Selected Courses</h4>
+                <div class="course-chips" id="selected-courses">
+                  <span class="course-empty">You have not selected any course yet.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-note">
+              <strong>Session security.</strong>
+              You are signed in with a secure session cookie. Use the Logout button when you finish, especially on a shared computer.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/components.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
